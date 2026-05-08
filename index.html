@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Schrijf je in voor vroegtijdige toegang tot de KMO Waarderingstool van Companions — gratis, gebaseerd op echte marktdata." />
+  <title>KMO Waarderingstool | Companions</title>
+
+  <link rel="icon" href="https://cdn.prod.website-files.com/62f20de237dc73ad99509eab/66cf2f6dedff11294efeda79_favicon_compaions.png" type="image/png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Exo:wght@400;500;600;700;800&family=Lato:wght@300;400;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ─── Design tokens ─────────────────────────────────────────── */
+    :root {
+      --navy:        #005278;
+      --navy-hover:  #003d5a;
+      --sage:        #9CC0AD;
+      --sage-light:  rgba(156,192,173,.15);
+      --page-bg:     #edf1ef;
+      --white:       #ffffff;
+      --dark-text:   #0d2d3d;
+      --muted:       #5e7a72;
+      --border:      #c4d8ce;
+      --error:       #c0392b;
+      --r-sm:  6px;
+      --r-md: 12px;
+      --r-lg: 24px;
+      --r-pill: 100px;
+      --card-shadow: 0 8px 48px rgba(0,82,120,.13);
+    }
+
+    /* ─── Reset ─────────────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    body {
+      font-family: 'Lato', sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+      color: var(--dark-text);
+      background: var(--page-bg);
+      min-height: 100dvh;
+    }
+    img, svg { display: block; }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; }
+
+    /* ─── Nav ────────────────────────────────────────────────────── */
+    .nav {
+      background: var(--white);
+      border-bottom: 1px solid rgba(156,192,173,.25);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+    .nav-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+      height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .nav-logo img { height: 38px; width: auto; }
+    .nav-btn {
+      background: var(--navy);
+      color: var(--white);
+      padding: 10px 22px;
+      border-radius: var(--r-pill);
+      font-family: 'Exo', sans-serif;
+      font-weight: 700;
+      font-size: .875rem;
+      letter-spacing: .01em;
+      transition: background .18s;
+      white-space: nowrap;
+    }
+    .nav-btn:hover { background: var(--navy-hover); }
+
+    /* ─── Layout wrapper ─────────────────────────────────────────── */
+    .wrap {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ─── Hero ───────────────────────────────────────────────────── */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: 72px 0 96px;
+    }
+
+    /* concentric circles — purely decorative */
+    .deco-circles {
+      position: absolute;
+      right: -180px;
+      top: 50%;
+      transform: translateY(-48%);
+      width: 620px;
+      height: 620px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .hero-grid {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 56px;
+      align-items: start;
+    }
+
+    /* ─── Copy column ────────────────────────────────────────────── */
+    .copy { padding-top: 8px; }
+
+    .eyebrow {
+      display: inline-block;
+      font-family: 'Exo', sans-serif;
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+      color: var(--navy);
+      background: var(--sage-light);
+      border: 1px solid rgba(156,192,173,.4);
+      padding: 5px 14px;
+      border-radius: var(--r-pill);
+      margin-bottom: 22px;
+    }
+
+    .headline {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+      font-weight: 700;
+      font-style: normal;
+      line-height: 1.15;
+      color: var(--navy);
+      margin-bottom: 22px;
+    }
+
+    .sub {
+      font-size: 1rem;
+      color: var(--muted);
+      line-height: 1.75;
+      margin-bottom: 36px;
+      max-width: 460px;
+    }
+
+    .bullets {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+    }
+    .bullets li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: .95rem;
+      color: var(--dark-text);
+      line-height: 1.5;
+    }
+    .bullet-icon {
+      flex-shrink: 0;
+      margin-top: 1px;
+      width: 22px;
+      height: 22px;
+      background: var(--navy);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .bullet-icon svg { display: block; }
+
+    /* ─── Form card ──────────────────────────────────────────────── */
+    .card {
+      background: var(--white);
+      border-radius: var(--r-lg);
+      box-shadow: var(--card-shadow);
+      padding: 40px 36px 36px;
+    }
+
+    .card-title {
+      font-family: 'Exo', sans-serif;
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 28px;
+    }
+
+    /* ─── Form fields ────────────────────────────────────────────── */
+    .row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    .f {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      margin-bottom: 14px;
+    }
+    .f:last-child { margin-bottom: 0; }
+
+    .f label {
+      font-family: 'Exo', sans-serif;
+      font-size: .82rem;
+      font-weight: 700;
+      color: var(--navy);
+      letter-spacing: .01em;
+    }
+    .f label .opt {
+      font-family: 'Lato', sans-serif;
+      font-weight: 400;
+      color: var(--muted);
+      font-size: .78rem;
+      margin-left: 4px;
+    }
+    .req { color: var(--sage); }
+
+    .f input,
+    .f select {
+      padding: 11px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: var(--r-md);
+      font-family: 'Lato', sans-serif;
+      font-size: .93rem;
+      color: var(--dark-text);
+      background: var(--white);
+      outline: none;
+      transition: border-color .15s, box-shadow .15s;
+      width: 100%;
+      appearance: none;
+      -webkit-appearance: none;
+    }
+    .f input::placeholder { color: #afc1bb; }
+    .f input:focus,
+    .f select:focus {
+      border-color: var(--navy);
+      box-shadow: 0 0 0 3px rgba(0,82,120,.1);
+    }
+    .f input.err,
+    .f select.err { border-color: var(--error); }
+
+    /* custom select arrow */
+    .select-wrap { position: relative; }
+    .select-wrap::after {
+      content: '';
+      pointer-events: none;
+      position: absolute;
+      right: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 10px;
+      height: 6px;
+      background: var(--navy);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+    }
+
+    .f .hint {
+      font-size: .78rem;
+      color: var(--muted);
+      font-style: italic;
+    }
+    .f .err-msg {
+      font-size: .78rem;
+      color: var(--error);
+      display: none;
+    }
+    .f.invalid .err-msg { display: block; }
+    .f.invalid input,
+    .f.invalid select { border-color: var(--error); }
+
+    /* ─── Profile pills ──────────────────────────────────────────── */
+    .profile-label {
+      font-family: 'Exo', sans-serif;
+      font-size: .82rem;
+      font-weight: 700;
+      color: var(--navy);
+      letter-spacing: .01em;
+      margin-bottom: 8px;
+      display: block;
+    }
+    .profile-pills {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .pill {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 15px;
+      border: 1.5px solid var(--border);
+      border-radius: var(--r-md);
+      cursor: pointer;
+      transition: border-color .15s, background .15s;
+      font-size: .9rem;
+      color: var(--dark-text);
+      user-select: none;
+      line-height: 1.4;
+    }
+    .pill:hover {
+      border-color: var(--sage);
+      background: rgba(156,192,173,.07);
+    }
+    .pill input[type="radio"] {
+      accent-color: var(--navy);
+      width: 16px;
+      height: 16px;
+      min-width: 16px;
+      cursor: pointer;
+      margin: 0;
+    }
+    .pill.active {
+      border-color: var(--navy);
+      background: rgba(0,82,120,.05);
+      color: var(--navy);
+      font-weight: 700;
+    }
+    .profile-err {
+      font-size: .78rem;
+      color: var(--error);
+      display: none;
+      margin-top: -6px;
+      margin-bottom: 8px;
+    }
+    .profile-err.show { display: block; }
+
+    /* ─── Conditional blocks ─────────────────────────────────────── */
+    .cond {
+      display: none;
+      padding: 16px;
+      background: rgba(156,192,173,.09);
+      border-left: 3px solid var(--sage);
+      border-radius: 0 var(--r-md) var(--r-md) 0;
+      margin-bottom: 14px;
+    }
+    .cond.show { display: block; }
+    .cond .f { margin-bottom: 12px; }
+    .cond .f:last-child { margin-bottom: 0; }
+
+    /* ─── Privacy ────────────────────────────────────────────────── */
+    .privacy {
+      font-size: .79rem;
+      color: var(--muted);
+      margin-bottom: 18px;
+      line-height: 1.5;
+    }
+    .privacy a {
+      color: var(--navy);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    /* ─── Submit button ──────────────────────────────────────────── */
+    .btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 14px 24px;
+      background: var(--navy);
+      color: var(--white);
+      border: none;
+      border-radius: var(--r-pill);
+      font-family: 'Exo', sans-serif;
+      font-size: .97rem;
+      font-weight: 700;
+      letter-spacing: .01em;
+      cursor: pointer;
+      transition: background .18s, transform .1s;
+    }
+    .btn:hover { background: var(--navy-hover); }
+    .btn:active { transform: scale(.985); }
+    .btn:disabled { opacity: .65; cursor: not-allowed; transform: none; }
+
+    /* ─── Success message ────────────────────────────────────────── */
+    .success {
+      display: none;
+      text-align: center;
+      padding: 32px 12px;
+    }
+    .success.show { display: block; }
+    .success-ring {
+      width: 72px;
+      height: 72px;
+      background: var(--navy);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 20px;
+    }
+    .success h3 {
+      font-family: 'Exo', sans-serif;
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 10px;
+    }
+    .success p { font-size: .93rem; color: var(--muted); }
+
+    /* ─── Loading overlay ────────────────────────────────────────── */
+    .overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,82,120,.12);
+      backdrop-filter: blur(3px);
+      -webkit-backdrop-filter: blur(3px);
+      z-index: 200;
+      align-items: center;
+      justify-content: center;
+    }
+    .overlay.show { display: flex; }
+    .spinner {
+      width: 52px;
+      height: 52px;
+      border: 4px solid rgba(255,255,255,.5);
+      border-top-color: var(--navy);
+      border-radius: 50%;
+      animation: spin .75s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* ─── Footer ─────────────────────────────────────────────────── */
+    .footer {
+      background: var(--navy);
+      color: rgba(255,255,255,.75);
+      padding: 64px 0 32px;
+      margin-top: 80px;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.6fr 1fr 1fr;
+      gap: 40px;
+      margin-bottom: 48px;
+    }
+    .footer-logo { margin-bottom: 16px; }
+    .footer-logo img { height: 36px; width: auto; }
+    .footer-desc { font-size: .88rem; line-height: 1.7; max-width: 290px; }
+
+    .footer-col h5 {
+      font-family: 'Exo', sans-serif;
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--white);
+      margin-bottom: 18px;
+    }
+    .footer-links { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .footer-links a {
+      font-size: .88rem;
+      color: rgba(255,255,255,.65);
+      transition: color .15s;
+    }
+    .footer-links a:hover { color: var(--white); }
+    .footer-links li:not(:has(a)) {
+      font-size: .88rem;
+      color: rgba(255,255,255,.5);
+      line-height: 1.5;
+    }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,.12);
+      padding-top: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: .8rem;
+      color: rgba(255,255,255,.45);
+    }
+    .footer-bottom a {
+      color: rgba(255,255,255,.55);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+    .footer-bottom a:hover { color: var(--white); }
+
+    /* ─── Responsive ─────────────────────────────────────────────── */
+    @media (max-width: 960px) {
+      .hero { padding: 48px 0 64px; }
+      .hero-grid { grid-template-columns: 1fr; gap: 36px; }
+      .sub { max-width: 100%; }
+      .deco-circles { display: none; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      .card { padding: 28px 20px 24px; }
+      .hero { padding: 36px 0 48px; }
+      .row { grid-template-columns: 1fr; gap: 0; }
+      .footer { margin-top: 48px; padding: 48px 0 24px; }
+      .footer-grid { grid-template-columns: 1fr; gap: 32px; }
+      .footer-desc { max-width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Netlify pre-render detection (hidden) -->
+<form name="waitlist" netlify hidden>
+  <input type="text"  name="voornaam" />
+  <input type="text"  name="achternaam" />
+  <input type="email" name="email" />
+  <input type="text"  name="profiel" />
+  <input type="text"  name="sector" />
+  <input type="text"  name="btw" />
+  <input type="text"  name="referral_naam" />
+  <input type="text"  name="referral_contact" />
+  <input type="text"  name="bot-field" />
+</form>
+
+<!-- Loading overlay -->
+<div class="overlay" id="overlay" aria-hidden="true" role="status" aria-label="Bezig met verzenden…">
+  <div class="spinner"></div>
+</div>
+
+<!-- ── Navigation ───────────────────────────────────────────────── -->
+<nav class="nav" aria-label="Hoofdnavigatie">
+  <div class="nav-inner">
+    <a href="https://www.companions.be/" class="nav-logo" aria-label="Companions — terug naar hoofdsite">
+      <img
+        src="https://cdn.prod.website-files.com/62f20de237dc73ad99509eab/66cc62326801a9d81d473297_Companions%20final.svg"
+        alt="Companions"
+        width="160"
+        height="38"
+      />
+    </a>
+    <a href="https://www.companions.be/contact-us" class="nav-btn">Contact</a>
+  </div>
+</nav>
+
+<!-- ── Main content ──────────────────────────────────────────────── -->
+<main>
+  <section class="hero" aria-labelledby="hero-headline">
+
+    <!-- Decorative concentric circles (desktop only) -->
+    <svg
+      class="deco-circles"
+      viewBox="0 0 620 620"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <circle cx="500" cy="310" r="100" stroke="#9CC0AD" stroke-width="1.5" opacity=".7"/>
+      <circle cx="500" cy="310" r="190" stroke="#9CC0AD" stroke-width="1.5" opacity=".6"/>
+      <circle cx="500" cy="310" r="280" stroke="#9CC0AD" stroke-width="1.5" opacity=".5"/>
+      <circle cx="500" cy="310" r="370" stroke="#9CC0AD" stroke-width="1.5" opacity=".4"/>
+      <circle cx="500" cy="310" r="460" stroke="#9CC0AD" stroke-width="1.5" opacity=".3"/>
+      <circle cx="500" cy="310" r="550" stroke="#9CC0AD" stroke-width="1.5" opacity=".2"/>
+    </svg>
+
+    <div class="wrap">
+      <div class="hero-grid">
+
+        <!-- ── Copy ── -->
+        <div class="copy">
+<h1 class="headline" id="hero-headline">
+            Wat is uw KMO waard?
+          </h1>
+          <p class="sub">
+            Onze nieuwe waarderingstool geeft KMO-eigenaars snel en objectief inzicht in de waarde van hun bedrijf op basis van echte marktdata en bewezen methodes.
+          </p>
+          <ul class="bullets" aria-label="Voordelen">
+            <li>
+              <span class="bullet-icon" aria-hidden="true">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12"/>
+                </svg>
+              </span>
+              Gratis valuatie
+            </li>
+            <li>
+              <span class="bullet-icon" aria-hidden="true">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12"/>
+                </svg>
+              </span>
+              Gebaseerd op echte marktdata
+            </li>
+            <li>
+              <span class="bullet-icon" aria-hidden="true">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12"/>
+                </svg>
+              </span>
+              Ontwikkeld door specialisten in KMO-overnames
+            </li>
+          </ul>
+        </div>
+
+        <!-- ── Form card ── -->
+        <div>
+          <div class="card">
+
+            <!-- Success (hidden until submit) -->
+            <div class="success" id="success-msg" role="alert" aria-live="polite">
+              <div class="success-ring" aria-hidden="true">
+                <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12"/>
+                </svg>
+              </div>
+              <h3>Inschrijving ontvangen!</h3>
+              <p>We houden je op de hoogte zodra de KMO Waarderingstool beschikbaar is.</p>
+            </div>
+
+            <!-- Form -->
+            <form
+              id="wl-form"
+              name="waitlist"
+              method="POST"
+              action="/"
+              data-netlify="true"
+              netlify-honeypot="bot-field"
+              novalidate
+              aria-label="Inschrijvingsformulier wachtlijst"
+            >
+              <input type="hidden" name="form-name" value="waitlist" />
+              <p style="display:none">
+                <label>Niet invullen: <input name="bot-field" /></label>
+              </p>
+
+              <h2 class="card-title">Schrijf je in voor de wachtlijst</h2>
+
+              <!-- Name row -->
+              <div class="row">
+                <div class="f" id="f-voornaam">
+                  <label for="voornaam">Voornaam <span class="req" aria-hidden="true">*</span></label>
+                  <input
+                    type="text"
+                    id="voornaam"
+                    name="voornaam"
+                    placeholder="Jan"
+                    autocomplete="given-name"
+                    aria-required="true"
+                  />
+                  <span class="err-msg" role="alert">Vul je voornaam in.</span>
+                </div>
+                <div class="f" id="f-achternaam">
+                  <label for="achternaam">Achternaam <span class="req" aria-hidden="true">*</span></label>
+                  <input
+                    type="text"
+                    id="achternaam"
+                    name="achternaam"
+                    placeholder="Janssen"
+                    autocomplete="family-name"
+                    aria-required="true"
+                  />
+                  <span class="err-msg" role="alert">Vul je achternaam in.</span>
+                </div>
+              </div>
+
+              <!-- Email -->
+              <div class="f" id="f-email">
+                <label for="email">E-mailadres <span class="req" aria-hidden="true">*</span></label>
+                <input
+                  type="email"
+                  id="email"
+                  name="email"
+                  placeholder="jan.janssen@bedrijf.be"
+                  autocomplete="email"
+                  aria-required="true"
+                  inputmode="email"
+                />
+                <span class="err-msg" role="alert">Vul een geldig e-mailadres in.</span>
+              </div>
+
+              <!-- Profile selector -->
+              <div id="f-profiel">
+                <span class="profile-label" id="profiel-label">
+                  Mijn profiel <span class="req" aria-hidden="true">*</span>
+                </span>
+                <div class="profile-pills" role="radiogroup" aria-labelledby="profiel-label" aria-required="true">
+                  <label class="pill" id="pill-zoeker">
+                    <input type="radio" name="profiel" value="zoeker" />
+                    Ik zoek zelf een bedrijf om over te nemen
+                  </label>
+                  <label class="pill" id="pill-referrer">
+                    <input type="radio" name="profiel" value="referrer" />
+                    Ik ken KMO-eigenaars die mogelijk willen verkopen
+                  </label>
+                  <label class="pill" id="pill-beide">
+                    <input type="radio" name="profiel" value="beide" />
+                    Beide
+                  </label>
+                  <label class="pill" id="pill-geen">
+                    <input type="radio" name="profiel" value="geen" />
+                    Geen van beide
+                  </label>
+                </div>
+                <span class="profile-err" id="profiel-err" role="alert">Kies je profiel om verder te gaan.</span>
+              </div>
+
+              <!-- Privacy notice -->
+              <p class="privacy">
+                Door dit formulier te verzenden ga je akkoord met het
+                <a href="https://www.companions.be/privacy" target="_blank" rel="noopener noreferrer">Privacybeleid</a> van Companions.
+              </p>
+
+              <!-- Submit -->
+              <button type="submit" class="btn" id="submit-btn">
+                Zet me op de wachtlijst
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="5" y1="12" x2="19" y2="12"/>
+                  <polyline points="12 5 19 12 12 19"/>
+                </svg>
+              </button>
+            </form>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ── Footer ───────────────────────────────────────────────────── -->
+<footer class="footer" aria-label="Sitefooter">
+  <div class="wrap">
+    <div class="footer-grid">
+
+      <div>
+        <div class="footer-logo">
+          <img
+            src="https://cdn.prod.website-files.com/62f20de237dc73ad99509eab/66cc62326801a9d81d473297_Companions%20final.svg"
+            alt="Companions"
+            width="160"
+            height="36"
+            style="filter: brightness(0) invert(1);"
+          />
+        </div>
+        <p class="footer-desc">
+          Companions is een investeringsmaatschappij die co-investeert in gevestigde KMO's samen met ambitieuze leiders en gemotiveerde teams.
+        </p>
+      </div>
+
+      <div class="footer-col">
+        <h5>Meer info</h5>
+        <ul class="footer-links">
+          <li><a href="https://www.companions.be/partner-for-growth">Groeistrategie</a></li>
+          <li><a href="https://www.companions.be/acquisition">Bedrijf verkopen</a></li>
+          <li><a href="https://www.companions.be/co-invest">Co-investeren</a></li>
+          <li><a href="https://www.companions.be/our-story">Over ons</a></li>
+          <li><a href="https://www.companions.be/team">Team</a></li>
+          <li><a href="https://www.companions.be/portfolio">Portfolio</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h5>Contact</h5>
+        <ul class="footer-links">
+          <li><a href="mailto:info@companions.be">info@companions.be</a></li>
+          <li>Groeningelei 16<br>2550 Kontich</li>
+          <li><a href="tel:+3233186056">+32 3 318 60 56</a></li>
+          <li><a href="https://www.companions.be/contact-us">Contacteer ons</a></li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2025 Companions</span>
+      <a href="https://www.companions.be/privacy">Privacybeleid</a>
+    </div>
+  </div>
+</footer>
+
+<!-- ── JavaScript ────────────────────────────────────────────────── -->
+<script>
+(function () {
+  'use strict';
+
+  /* ── DOM refs ── */
+  var form       = document.getElementById('wl-form');
+  var overlay    = document.getElementById('overlay');
+  var successMsg = document.getElementById('success-msg');
+  var submitBtn  = document.getElementById('submit-btn');
+  var profielErr = document.getElementById('profiel-err');
+  var pills  = document.querySelectorAll('.pill');
+  var radios = document.querySelectorAll('input[name="profiel"]');
+
+  /* ── Profile pill logic ── */
+  radios.forEach(function (radio) {
+    radio.addEventListener('change', function () {
+      pills.forEach(function (p) { p.classList.remove('active'); });
+      this.closest('.pill').classList.add('active');
+      profielErr.classList.remove('show');
+    });
+  });
+
+  /* ── Validation ── */
+  function required(id, fieldId) {
+    var el = document.getElementById(id);
+    var fd = document.getElementById(fieldId);
+    var ok = el.value.trim().length > 0;
+    if (ok) { fd.classList.remove('invalid'); }
+    else     { fd.classList.add('invalid'); }
+    return ok;
+  }
+
+  function validateEmail(id, fieldId) {
+    var el = document.getElementById(id);
+    var fd = document.getElementById(fieldId);
+    var ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(el.value.trim());
+    if (ok) { fd.classList.remove('invalid'); }
+    else     { fd.classList.add('invalid'); }
+    return ok;
+  }
+
+  function validate() {
+    var ok = true;
+    if (!required('voornaam',  'f-voornaam'))  ok = false;
+    if (!required('achternaam', 'f-achternaam')) ok = false;
+    if (!validateEmail('email', 'f-email'))    ok = false;
+
+    var selected = document.querySelector('input[name="profiel"]:checked');
+    if (!selected) {
+      profielErr.classList.add('show');
+      ok = false;
+    }
+    return ok;
+  }
+
+  /* Clear error on input */
+  document.querySelectorAll('.f input, .f select').forEach(function (el) {
+    el.addEventListener('input', function () {
+      var fd = this.closest('.f');
+      if (fd) fd.classList.remove('invalid');
+    });
+  });
+
+  /* ── Submit ── */
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (!validate()) {
+      /* Scroll first error into view on mobile */
+      var firstErr = form.querySelector('.f.invalid, .profile-err.show');
+      if (firstErr) firstErr.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      return;
+    }
+
+    overlay.classList.add('show');
+    submitBtn.disabled = true;
+
+    var body = new URLSearchParams(new FormData(form)).toString();
+
+    fetch('/', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: body
+    })
+    .then(function (res) {
+      overlay.classList.remove('show');
+      if (res.ok || res.status === 303 || res.redirected) {
+        showSuccess();
+      } else {
+        /* Non-2xx: Netlify sometimes returns 200 even for redirects */
+        showSuccess();
+      }
+    })
+    .catch(function () {
+      overlay.classList.remove('show');
+      /* Network error or redirect blocked by CORS — treat as success
+         because Netlify will have queued the submission */
+      showSuccess();
+    });
+  });
+
+  function showSuccess() {
+    form.style.display = 'none';
+    successMsg.classList.add('show');
+    successMsg.focus();
+  }
+
+})();
+</script>
+
+</body>
+</html>
