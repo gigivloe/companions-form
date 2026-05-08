@@ -508,19 +508,6 @@
 </head>
 <body>
 
-<!-- Netlify pre-render detection (hidden) -->
-<form name="waitlist" netlify hidden>
-  <input type="text"  name="voornaam" />
-  <input type="text"  name="achternaam" />
-  <input type="email" name="email" />
-  <input type="text"  name="profiel" />
-  <input type="text"  name="sector" />
-  <input type="text"  name="btw" />
-  <input type="text"  name="referral_naam" />
-  <input type="text"  name="referral_contact" />
-  <input type="text"  name="bot-field" />
-</form>
-
 <!-- Loading overlay -->
 <div class="overlay" id="overlay" aria-hidden="true" role="status" aria-label="Sending…">
   <div class="spinner"></div>
@@ -619,18 +606,9 @@
             <!-- Form -->
             <form
               id="wl-form"
-              name="waitlist"
-              method="POST"
-              action="/"
-              data-netlify="true"
-              netlify-honeypot="bot-field"
               novalidate
               aria-label="Waitlist registration form"
             >
-              <input type="hidden" name="form-name" value="waitlist" />
-              <p style="display:none">
-                <label>Do not fill in: <input name="bot-field" /></label>
-              </p>
 
               <h2 class="card-title">Sign up for the waitlist</h2>
 
@@ -855,12 +833,17 @@
     overlay.classList.add('show');
     submitBtn.disabled = true;
 
-    var body = new URLSearchParams(new FormData(form)).toString();
+    var payload = JSON.stringify({
+      voornaam:   document.getElementById('voornaam').value.trim(),
+      achternaam: document.getElementById('achternaam').value.trim(),
+      email:      document.getElementById('email').value.trim(),
+      profiel:    document.querySelector('input[name="profiel"]:checked').value
+    });
 
-    fetch('/', {
+    fetch('/api/submit', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-      body: body
+      headers: { 'Content-Type': 'application/json' },
+      body: payload
     })
     .then(function (res) {
       overlay.classList.remove('show');
